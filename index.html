@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Typing Speed Test</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="menu">
+    <h2>🧠 Typing Speed Test</h2>
+    <ul>
+      <li><a href="#typing-section" class="nav-btn">Home</a></li>
+      
+      <li><a href="#leaderboard-section" class="nav-btn">Leaderboard</a></li>
+    </ul>
+  </nav>
+
+  <!-- Loader -->
+  <div class="card loader" id="loader">
+    <div class="spinner"></div>
+    <p>Loading test...</p>
+  </div>
+
+  <!-- Typing Test Section -->
+  <section id="typing-section">
+    <div class="glow-box">
+      <div class="card hidden" id="app">
+        <h1>TypeRush</h1>
+
+        <div class="controls">
+          <div class="level-group" role="group" aria-label="Difficulty">
+            <button class="btn level-btn active" data-level="easy" id="easyBtn">🟢 Easy</button>
+            <button class="btn level-btn" data-level="medium" id="mediumBtn">🟡 Medium</button>
+            <button class="btn level-btn" data-level="high" id="highBtn">🔴 High</button>
+          </div>
+          <div class="action-group">
+            <button class="btn" id="readyBtn">✅ Ready</button>
+            <button class="btn" id="startBtn">▶️ Start</button>
+            <button class="btn" id="newSentence">✨ New Sentence</button>
+            <button class="btn" id="restart">🔁 Restart</button>
+          </div>
+        </div>
+
+        <div id="quote" class="quote">Loading...</div>
+
+        <form onsubmit="return false">
+          <textarea id="input" placeholder="Start typing here..." required></textarea>
+        </form>
+
+        <div class="stats">
+          <div class="stat-box">
+            <p>⏱ Time</p>
+            <span id="timer">0</span>s
+          </div>
+          <div class="stat-box">
+            <p>❌ Errors</p>
+            <span id="errors">0</span>
+          </div>
+          <div class="stat-box">
+            <p>🚀 WPM</p>
+            <span id="wpm">0</span>
+          </div>
+          <div class="stat-box">
+            <p>🎯 Accuracy</p>
+            <span id="accuracy">0</span>%
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leaderboard Section -->
+  <section id="leaderboard-section" class="leaderboard">
+    <h2>🏆 Leaderboard</h2>
+    <ul id="leaderboard-list"></ul>
+  </section>
+  
+  <!-- FAQ Section -->
+  <section id="faq-section">
+    <div class="faq-glow-container">
+      <div class="faq-inner">
+        <section id="faq" class="modern-faq-section">
+          <h2 class="faq-title">Frequently Asked Questions</h2>
+
+          <div class="faq-container">
+            <div class="faq-item">
+              <button class="faq-question">💡 How do I increase my typing speed?</button>
+              <div class="faq-answer">
+                <p>Focus on accuracy first, then gradually increase your speed while maintaining proper posture and finger placement. Practice consistently and reduce distractions.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">⚡ How fast should I type?</button>
+              <div class="faq-answer">
+                <p>Average is 40–60 WPM. For productivity-focused roles, 70–90 WPM is common; experts exceed 100 WPM.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">📊 How is typing speed measured?</button>
+              <div class="faq-answer">
+                <p>WPM (words per minute) assumes 5 characters per word, and accuracy is the ratio of correct characters to total typed.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-question">🎯 Why take a typing speed test?</button>
+              <div class="faq-answer">
+                <p>It helps monitor progress, boost productivity, and prepare for typing-based tasks or jobs.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made with ❤️ | © Hrishikaranjan 2025</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // FAQ accordion
+    const faqItems = document.querySelectorAll(".faq-item");
+    faqItems.forEach(item => {
+      const question = item.querySelector(".faq-question");
+      question.addEventListener("click", () => {
+        faqItems.forEach(el => { if (el !== item) el.classList.remove("active"); });
+        item.classList.toggle("active");
+      });
+    });
+
+    // Scroll animation for FAQ
+    const faqSection = document.getElementById("faq-section");
+    window.addEventListener("scroll", () => {
+      const sectionTop = faqSection.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
+      if (sectionTop < windowHeight - 100) faqSection.classList.add("visible");
+    });
+
+    // ✅ Leaderboard render hook
+    function renderLeaderboard() {
+      const leaderboard = JSON.parse(localStorage.getItem("leaderboard")) || [];
+      const list = document.getElementById("leaderboard-list");
+      list.innerHTML = "";
+      leaderboard.forEach((entry, index) => {
+        const li = document.createElement("li");
+        li.textContent = `${index + 1}. ${entry.name} - 🚀 ${entry.wpm} WPM | 🎯 ${entry.accuracy}% | ⏱ ${entry.time}s`;
+        list.appendChild(li);
+      });
+    }
+
+    // refresh leaderboard on load
+    window.addEventListener("load", renderLeaderboard);
+
+    // 🔗 Expose to script.js so finishTest() can call it
+    window.renderLeaderboard = renderLeaderboard;
+  </script>
+</body>
+</html>
